@@ -1,11 +1,38 @@
- body {
-     background-color: rgb(42, 37, 46);
- }
+:root {
+    --background: #14181e;
+    --surface: #111e32;
+    --surface-hover: #192b44;
+    --primary-light: #720606;
+    --text: #f1f5f9;
+}
 
- h1 {
-     color: rgb(215, 195, 195);
- }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
- p {
-     color: rgb(160, 154, 166);
- }
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+main {
+    max-width: 1600px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+
+a {
+    color: var(--primary-light);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #93c5fd;
+}
