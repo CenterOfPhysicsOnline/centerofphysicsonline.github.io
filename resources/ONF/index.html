@@ -47,10 +47,11 @@
                         <ul>
             `;
 
+            // Teoretică - Subiecte
             for (let year = startYear; year <= currentYear; year++) {
                 gradeHTML += `
                 <li>
-                    <a href="ONF ${formattedGrade}/${year}_ONF_${formattedGrade}_subiect.pdf" download>
+                    <a href="ONF ${grade}/${year}_ONF_${formattedGrade}_subiect.pdf" download>
                         Subiect ${year}
                     </a>
                 </li>
@@ -66,10 +67,11 @@
                         <ul>
             `;
 
+            // Teoretică - Bareme
             for (let year = startYear; year <= currentYear; year++) {
                 gradeHTML += `
                 <li>
-                    <a href="ONF ${formattedGrade}/${year}_ONF_${formattedGrade}_barem.pdf" download>
+                    <a href="ONF ${grade}/${year}_ONF_${formattedGrade}_barem.pdf" download>
                         Barem ${year}
                     </a>
                 </li>
@@ -89,10 +91,11 @@
                         <ul>
             `;
 
+            // Experimentală - Subiecte
             for (let year = startYear; year <= currentYear; year++) {
                 gradeHTML += `
                 <li>
-                    <a href="ONF ${formattedGrade}/${year}_ONF_${formattedGrade}_lab_subiect.pdf" download>
+                    <a href="ONF ${grade}/${year}_ONF_${formattedGrade}_lab_subiect.pdf" download>
                         Subiect ${year}
                     </a>
                 </li>
@@ -107,10 +110,12 @@
                         <summary>Bareme</summary>
                         <ul>
             `;
+
+            // Experimentală - Bareme
             for (let year = startYear; year <= currentYear; year++) {
                 gradeHTML += `
                 <li>
-                    <a href="ONF ${formattedGrade}/${year}_ONF_${formattedGrade}_lab_barem.pdf" download>
+                    <a href="ONF ${grade}/${year}_ONF_${formattedGrade}_lab_barem.pdf" download>
                         Barem ${year}
                     </a>
                 </li>
