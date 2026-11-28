@@ -72,7 +72,7 @@ p {
     margin-bottom: 10px;
 }
 
-.contest-section>h2 {
+.contest-section h2 {
     font-size: 1.8rem;
     color: #364a8b;
     margin-bottom: 25px;
@@ -86,7 +86,6 @@ p {
     grid-template-columns: repeat(auto-fit, minmax(230px, 300fr));
     gap: 20px;
 }
-
 
 .contest-card {
     display: block;
