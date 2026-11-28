@@ -12,7 +12,6 @@
         rel="stylesheet">
 </head>
 
-
 <body>
     <header>
         <h1>Center of Physics <span>Online</span></h1>
@@ -22,13 +21,17 @@
             <a href="../contact/index.html">Contact</a>
         </nav>
     </header>
+
     <div id="onf-resources"></div>
+
     <script>
         const currentYear = 2026;
 
         const onfContainer = document.getElementById("onf-resources");
 
         for (let grade = 6; grade <= 12; grade++) {
+
+            const formattedGrade = String(grade).padStart(2, '0');
 
             const startYear = grade === 6 ? 2012 : 1997;
 
@@ -42,17 +45,16 @@
                     <details class="document-group">
                         <summary>Subiecte</summary>
                         <ul>
-        `;
+            `;
 
-            // Teoretică - Subiecte
             for (let year = startYear; year <= currentYear; year++) {
                 gradeHTML += `
                 <li>
-                    <a href="ONF ${grade}/${year}_ONF_${grade}_subiect.pdf" download>
+                    <a href="ONF ${formattedGrade}/${year}_ONF_${formattedGrade}_subiect.pdf" download>
                         Subiect ${year}
                     </a>
                 </li>
-            `;
+                `;
             }
 
             gradeHTML += `
@@ -62,17 +64,16 @@
                     <details class="document-group">
                         <summary>Bareme</summary>
                         <ul>
-        `;
+            `;
 
-            // Teoretică - Bareme
             for (let year = startYear; year <= currentYear; year++) {
                 gradeHTML += `
                 <li>
-                    <a href="ONF ${grade}/${year}_ONF_${grade}_barem.pdf" download>
+                    <a href="ONF ${formattedGrade}/${year}_ONF_${formattedGrade}_barem.pdf" download>
                         Barem ${year}
                     </a>
                 </li>
-            `;
+                `;
             }
 
             gradeHTML += `
@@ -86,17 +87,16 @@
                     <details class="document-group">
                         <summary>Subiecte</summary>
                         <ul>
-        `;
+            `;
 
-            // Experimentală - Subiecte
             for (let year = startYear; year <= currentYear; year++) {
                 gradeHTML += `
                 <li>
-                    <a href="ONF ${grade}/${year}_ONF_${grade}_lab_subiect.pdf" download>
+                    <a href="ONF ${formattedGrade}/${year}_ONF_${formattedGrade}_lab_subiect.pdf" download>
                         Subiect ${year}
                     </a>
                 </li>
-            `;
+                `;
             }
 
             gradeHTML += `
@@ -106,17 +106,15 @@
                     <details class="document-group">
                         <summary>Bareme</summary>
                         <ul>
-        `;
-
-            // Experimentală - Bareme
+            `;
             for (let year = startYear; year <= currentYear; year++) {
                 gradeHTML += `
                 <li>
-                    <a href="ONF ${grade}/${year}_ONF_${grade}_lab_barem.pdf" download>
+                    <a href="ONF ${formattedGrade}/${year}_ONF_${formattedGrade}_lab_barem.pdf" download>
                         Barem ${year}
                     </a>
                 </li>
-            `;
+                `;
             }
 
             gradeHTML += `
@@ -124,7 +122,7 @@
                     </details>
                 </details>
             </details>
-        `;
+            `;
 
             onfContainer.innerHTML += gradeHTML;
         }
