@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../styles.css">
+    <title>CPhO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+
+<body>
+    <header>
+        <h1>Center of Physics <span>Online</span></h1>
+        <nav>
+            <a href="../">Acasa</a>
+            <a href="../../resources/index.html">Resurse</a>
+            <a href="../contact/index.html">Contact</a>
+        </nav>
+    </header>
+    <div id="onf-resources"></div>
+    <script>
+        const currentYear = 2026;
+
+        const onfContainer = document.getElementById("onf-resources");
+
+        for (let grade = 6; grade <= 12; grade++) {
+
+            const startYear = grade === 6 ? 2012 : 1997;
+
+            let gradeHTML = `
+            <details>
+                <summary>ONF clasa a ${grade}-a</summary>
+
+                <details class="document-group">
+                    <summary>Teoretică</summary>
+
+                    <details class="document-group">
+                        <summary>Subiecte</summary>
+                        <ul>
+        `;
+
+            // Teoretică - Subiecte
+            for (let year = startYear; year <= currentYear; year++) {
+                gradeHTML += `
+                <li>
+                    <a href="ONF ${grade}/${year}_ONF_${grade}_subiect.pdf" download>
+                        Subiect ${year}
+                    </a>
+                </li>
+            `;
+            }
+
+            gradeHTML += `
+                        </ul>
+                    </details>
+
+                    <details class="document-group">
+                        <summary>Bareme</summary>
+                        <ul>
+        `;
+
+            // Teoretică - Bareme
+            for (let year = startYear; year <= currentYear; year++) {
+                gradeHTML += `
+                <li>
+                    <a href="ONF ${grade}/${year}_ONF_${grade}_barem.pdf" download>
+                        Barem ${year}
+                    </a>
+                </li>
+            `;
+            }
+
+            gradeHTML += `
+                        </ul>
+                    </details>
+                </details>
+
+                <details class="document-group">
+                    <summary>Experimentală</summary>
+
+                    <details class="document-group">
+                        <summary>Subiecte</summary>
+                        <ul>
+        `;
+
+            // Experimentală - Subiecte
+            for (let year = startYear; year <= currentYear; year++) {
+                gradeHTML += `
+                <li>
+                    <a href="ONF ${grade}/${year}_ONF_${grade}_lab_subiect.pdf" download>
+                        Subiect ${year}
+                    </a>
+                </li>
+            `;
+            }
+
+            gradeHTML += `
+                        </ul>
+                    </details>
+
+                    <details class="document-group">
+                        <summary>Bareme</summary>
+                        <ul>
+        `;
+
+            // Experimentală - Bareme
+            for (let year = startYear; year <= currentYear; year++) {
+                gradeHTML += `
+                <li>
+                    <a href="ONF ${grade}/${year}_ONF_${grade}_lab_barem.pdf" download>
+                        Barem ${year}
+                    </a>
+                </li>
+            `;
+            }
+
+            gradeHTML += `
+                        </ul>
+                    </details>
+                </details>
+            </details>
+        `;
+
+            onfContainer.innerHTML += gradeHTML;
+        }
+    </script>
+</body>
+
+</html>
