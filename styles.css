@@ -49,8 +49,11 @@ main {
 
 a {
     color: var(--primary-light);
+    display: flex;
     text-decoration: none;
     transition: color 0.2s ease;
+    padding: 0 20px;
+    flex-direction: column
 }
 
 a:hover {
@@ -64,4 +67,62 @@ p {
     color: #aab6c5;
     margin-bottom: 20px;
     padding: 0 20px;
+}
+
+
+.contest-section {
+    margin-bottom: 10px;
+}
+
+.contest-section>h2 {
+    font-size: 1.8rem;
+    color: #364a8b;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #29394e;
+    font-family: "Roboto", serif;
+}
+
+.contest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 300fr));
+    gap: 20px;
+}
+
+
+.contest-card {
+    display: block;
+    padding: 25px;
+    background-color: #4a3e3e64;
+    border: 1px solid #452e2e;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: transform 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.contest-card h3 {
+    font-family: "Poppins", serif;
+    font-size: 1.4rem;
+    color: #f1f5f9;
+    margin-bottom: 8px;
+}
+
+.contest-card p {
+    font-family: "Poppins", serif;
+    font-size: 0.9rem;
+    color: #aab6c5;
+    padding: 0;
+    margin: 0;
+}
+
+.contest-card:hover {
+    background-color: var(--surface-hover);
+    border-color: #811810;
+    transform: translateY(-0.5px);
+}
+
+.contest-card:hover h3 {
+    color: #88929b;
 }
