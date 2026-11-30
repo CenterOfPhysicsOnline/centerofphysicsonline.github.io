@@ -12,6 +12,8 @@
     box-sizing: border-box;
 }
 
+
+
 header {
     display: flex;
     align-items: left;
@@ -87,6 +89,7 @@ p {
     gap: 20px;
 }
 
+
 .contest-card {
     display: block;
     padding: 25px;
@@ -122,4 +125,101 @@ p {
 
 .contest-card:hover h3 {
     color: #88929b;
+}
+
+
+/* CLASS: OJF clasa a 6-a */
+
+.class-group {
+    margin-bottom: 15px;
+}
+
+.class-group>summary {
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 0;
+    color: var(--text);
+}
+
+/* SUBSECTIONS: SUBIECTE / BAREME */
+
+.document-group {
+    margin: 8px 0 8px 25px;
+}
+
+.document-group>summary {
+    font-size: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: #79a5d2;
+    padding: 6px 0;
+}
+
+/* DOCUMENTS */
+
+.document-group ul {
+    list-style: none;
+    padding-left: 25px;
+}
+
+.document-group li {
+    margin: 5px 0;
+}
+
+.document-group a {
+    display: inline-block;
+    padding: 2px 0;
+    font-size: 1.1rem;
+    color: var(--primary-light);
+    text-decoration: none;
+}
+
+.document-group a:hover {
+    color: #79a5d2;
+}
+
+.resource-group {
+    padding: 0 25px;
+    margin-top: 25px;
+    font-size: 20px;
+
+}
+
+.class-group>summary {
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 0;
+    color: var(--text);
+
+    transition: color 0.25s ease;
+}
+
+.class-group>summary:hover {
+    color: #79a5d2;
+}
+
+.class-group>summary,
+.document-group>summary {
+    list-style: none;
+}
+
+.class-group>summary::-webkit-details-marker,
+.document-group>summary::-webkit-details-marker {
+    display: none;
+}
+
+.class-group>summary::before,
+.document-group>summary::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 12px;
+    font-size: 0.7em;
+    transition: transform 0.25s ease;
+}
+
+.class-group[open]>summary::before,
+.document-group[open]>summary::before {
+    transform: rotate(90deg);
 }
