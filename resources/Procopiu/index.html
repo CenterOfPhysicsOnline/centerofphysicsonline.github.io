@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../styles.css">
+    <title>CPhO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1>Center of Physics <span>Online</span></h1>
+        <nav>
+            <a href="/index.html">Acasa</a>
+            <a href="resources/index.html">Problemele saptamanii</a>
+            <a href="resources/index.html">Concursuri, Olimpiade si Examene</a>
+            <a href="/books.html">Carti</a>
+            <a href="handouts.html">Handout-uri</a>
+            <a href="resources/index.html">Blog</a>
+            <a href="contact/index.html">Contact</a>
+        </nav>
+    </header>
+    <main id="procopiu-resources"></main>
+
+    <script>
+        const grades = [9, 10, 11, 12];
+        const physicsYears = [
+            2003, 2005, 2006, 2008,
+            ...Array.from({ length: 10 }, (_, i) => 2010 + i),
+            2023, 2024, 2025
+        ];
+
+        const mathsYears = [
+            2010,
+            ...Array.from({ length: 8 }, (_, i) => 2012 + i),
+            2023, 2024, 2025
+        ];
+
+        const subjects = [
+            {
+                label: "Matematică",
+                fileName: "Matematica",
+                years: mathsYears
+            },
+            {
+                label: "Fizică",
+                fileName: "Fizica",
+                years: physicsYears
+            }
+        ];
+
+        const documentTypes = [
+            { label: "Subiecte", fileName: "subiect" },
+            { label: "Bareme", fileName: "barem" }
+        ];
+
+        const container = document.getElementById("procopiu-resources");
+
+        for (const grade of grades) {
+            let html = `
+            <details class="resource-group">
+                <summary>Procopiu clasa a ${grade}-a</summary>
+        `;
+
+            for (const documentType of documentTypes) {
+                html += `
+                <details class="document-group">
+                    <summary>${documentType.label}</summary>
+            `;
+
+                for (const subject of subjects) {
+                    html += `
+                    <details class="document-group subject-group">
+                        <summary>${subject.label}</summary>
+                        <ul>
+                `;
+
+                    for (const year of subject.years) {
+                        const file = `VP-${subject.fileName}-${year}-${grade}-${documentType.fileName}.pdf`;
+
+                        html += `
+                        <li>
+                            <a href="${file}" download>
+                                ${year}
+                            </a>
+                        </li>
+                    `;
+                    }
+
+                    html += `
+                        </ul>
+                    </details>
+                `;
+                }
+
+                html += `
+                </details>
+            `;
+            }
+
+            html += `
+            </details>
+        `;
+
+            container.insertAdjacentHTML("beforeend", html);
+        }
+    </script>
+</body>
+
+</html>
