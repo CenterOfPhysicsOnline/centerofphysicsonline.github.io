@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <title>CPhO</title>
+    <title>CPhO – Center of Physics Online</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Lusitana:wght@400;700&family=Poppins:wght@400;600&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Poppins:wght@400;600&family=Roboto:wght@400;700&display=swap"
         rel="stylesheet">
-
 </head>
 
 <body>
@@ -20,21 +19,131 @@
         <h1>Center of Physics <span>Online</span></h1>
         <nav>
             <a href="/index.html">Acasa</a>
-            <a href="resources/index.html">Problema saptamanii</a>
+            <a href="problemsoftheweek/index.html">Problemele saptamanii</a>
             <a href="resources/index.html">Concursuri, Olimpiade si Examene</a>
             <a href="/books.html">Carti</a>
             <a href="handouts.html">Handout-uri</a>
             <a href="resources/index.html">Blog</a>
             <a href="contact/index.html">Contact</a>
+            <a href="Concursul Mihail Sandu/index.html">Concursul de fizica "Mihail Sandu"</a>
         </nav>
     </header>
-    <main>
-        <a href="/junior-ioaa-problem-book-2.pdf" download="Junior IOAA problem book">Download Book</a>
-        <p> Subiecte la prea multe lucruri </p>
-        <p> Miau </p>
-        <img src="pastry-war-la-cucaracha-cocktail-club-menu.webp" alt="laCucaracha" width="500" height="600">
 
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Arhiva completa de subiecte</h2>
+                <p>hello</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="resources/index.html">Caută subiecte</a>
+                    <a class="button" href="problemsoftheweek/index.html">Problema săptămânii</a>
+                </div>
+            </div>
+
+            <svg class="hero-art" viewBox="0 0 400 240" role="img"
+                aria-label="Interferența undelor circulare de la două surse">
+                <style>
+                    .w-ring {
+                        fill: none;
+                        stroke-width: 1.6;
+                        vector-effect: non-scaling-stroke;
+                        transform-box: fill-box;
+                        transform-origin: center;
+                        transform: scale(var(--s));
+                        opacity: calc(1 - var(--s) * .9);
+                    }
+
+                    .w-blue {
+                        stroke: #79a5d2;
+                    }
+
+                    .w-red {
+                        stroke: #c0392b;
+                    }
+
+                    @media (prefers-reduced-motion: no-preference) {
+                        .w-ring {
+                            animation: w-expand 8s linear infinite;
+                        }
+                    }
+
+                    @keyframes w-expand {
+                        from {
+                            transform: scale(0.02);
+                            opacity: .95;
+                        }
+
+                        to {
+                            transform: scale(1);
+                            opacity: 0.05;
+                        }
+                    }
+                </style>
+                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.062;animation-delay:-0s" />
+                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.188;animation-delay:-1s" />
+                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.312;animation-delay:-2s" />
+                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.438;animation-delay:-3s" />
+                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.562;animation-delay:-4s" />
+                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.688;animation-delay:-5s" />
+                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.812;animation-delay:-6s" />
+                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.938;animation-delay:-7s" />
+                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.062;animation-delay:-0s" />
+                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.188;animation-delay:-1s" />
+                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.312;animation-delay:-2s" />
+                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.438;animation-delay:-3s" />
+                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.562;animation-delay:-4s" />
+                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.688;animation-delay:-5s" />
+                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.812;animation-delay:-6s" />
+                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.938;animation-delay:-7s" />
+                <circle cx="135" cy="120" r="5" fill="#79a5d2" />
+                <circle cx="265" cy="120" r="5" fill="#c0392b" />
+            </svg>
+        </section>
+
+        <section class="featured">
+            <h2>Problema săptămânii</h2>
+            <a class="featured-card" href="problemsoftheweek/index.html">
+                <h3>Problema 1</h3>
+                <p>TBA</p>
+                <span class="featured-meta">Nivel: liceu</span>
+            </a>
+        </section>
+
+        <section class="contest-section">
+            <h2>Explorează</h2>
+            <div class="contest-grid">
+                <a class="contest-card" href="resources/index.html">
+                    <h3>Concursuri și olimpiade</h3>
+                    <p>Subiecte și bareme pe ani și clase: OJF, ONF, Junior IOAA și altele.</p>
+                </a>
+                <a class="contest-card" href="/books.html">
+                    <h3>Cărți</h3>
+                    <p>Culegeri și manuale gratuite, gata de descărcat.</p>
+                </a>
+                <a class="contest-card" href="handouts.html">
+                    <h3>Handout-uri</h3>
+                    <p>Teorie pe scurt, formule și metode pentru fiecare capitol.</p>
+                </a>
+                <a class="contest-card" href="Concursul Mihail Sandu/index.html">
+                    <h3>Concursul „Mihail Sandu”</h3>
+                    <p>Regulament, înscriere și subiectele edițiilor anterioare.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="spotlight">
+            <div>
+                <h2>Junior IOAA Problem Book</h2>
+                <p>Culegerea cu probleme de astronomie și astrofizică pentru juniori, în format PDF.</p>
+            </div>
+            <a class="button button-primary" href="/junior-ioaa-problem-book-2.pdf"
+                download="Junior IOAA problem book">Descarcă PDF</a>
+        </section>
     </main>
+
+    <footer>
+        <p>© Center of Physics Online · <a href="mailto:CPhO2026@gmail.com">Contact</a></p>
+    </footer>
 
 </body>
 
