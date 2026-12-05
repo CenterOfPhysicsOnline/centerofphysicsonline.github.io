@@ -30,6 +30,7 @@
     </header>
 
     <main>
+
         <section class="hero">
             <div class="hero-text">
                 <h2>Arhiva completa de subiecte</h2>
@@ -41,65 +42,59 @@
             </div>
 
             <svg class="hero-art" viewBox="0 0 400 240" role="img"
-                aria-label="Interferența undelor circulare de la două surse">
-                <style>
-                    .w-ring {
-                        fill: none;
-                        stroke-width: 1.6;
-                        vector-effect: non-scaling-stroke;
-                        transform-box: fill-box;
-                        transform-origin: center;
-                        transform: scale(var(--s));
-                        opacity: calc(1 - var(--s) * .9);
-                    }
-
-                    .w-blue {
-                        stroke: #79a5d2;
-                    }
-
-                    .w-red {
-                        stroke: #c0392b;
-                    }
-
-                    @media (prefers-reduced-motion: no-preference) {
-                        .w-ring {
-                            animation: w-expand 8s linear infinite;
+                aria-label="Două pendule cuplate printr-un resort, care își transferă energia">
+                <line x1="70" y1="30" x2="330" y2="30" stroke="#29394e" stroke-width="5" stroke-linecap="round" />
+                <polyline id="cp-spring" fill="none" stroke="#aab6c5" stroke-width="1.8" stroke-linejoin="round" />
+                <line id="cp-rod1" stroke="#c8d9ed" stroke-width="2" stroke-linecap="round" />
+                <line id="cp-rod2" stroke="#c8d9ed" stroke-width="2" stroke-linecap="round" />
+                <circle cx="150" cy="30" r="3.5" fill="#f1f5f9" />
+                <circle cx="250" cy="30" r="3.5" fill="#f1f5f9" />
+                <circle id="cp-bob1" r="13" fill="#79a5d2" />
+                <circle id="cp-bob2" r="13" fill="#c0392b" />
+                <script>
+                    (function () {
+                        var A = 0.42, wa = 2.6, wb = 3.1, L = 140, S = 75, PY = 30, PX = [150, 250];
+                        var $ = function (id) { return document.getElementById(id); };
+                        var rod = [$("cp-rod1"), $("cp-rod2")], bob = [$("cp-bob1"), $("cp-bob2")], spring = $("cp-spring");
+                        function at(i, th, d) { return [PX[i] + d * Math.sin(th), PY + d * Math.cos(th)]; }
+                        function draw(t) {
+                            var a = Math.cos(wa * t), b = Math.cos(wb * t);
+                            var th = [A / 2 * (a + b), A / 2 * (a - b)];
+                            for (var i = 0; i < 2; i++) {
+                                var e = at(i, th[i], L);
+                                rod[i].setAttribute("x1", PX[i]); rod[i].setAttribute("y1", PY);
+                                rod[i].setAttribute("x2", e[0]); rod[i].setAttribute("y2", e[1]);
+                                bob[i].setAttribute("cx", e[0]); bob[i].setAttribute("cy", e[1]);
+                            }
+                            var p = at(0, th[0], S), q = at(1, th[1], S);
+                            var dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy);
+                            var ux = dx / len, uy = dy / len, nx = -uy, ny = ux, lead = 12, n = 10;
+                            var pts = [p[0], p[1], p[0] + ux * lead, p[1] + uy * lead];
+                            var span = len - 2 * lead;
+                            for (var k = 1; k <= n; k++) {
+                                var s = lead + span * (k - 0.5) / n, o = (k % 2 ? 7 : -7);
+                                pts.push(p[0] + ux * s + nx * o, p[1] + uy * s + ny * o);
+                            }
+                            pts.push(q[0] - ux * lead, q[1] - uy * lead, q[0], q[1]);
+                            var str = "";
+                            for (var j = 0; j < pts.length; j += 2) str += pts[j].toFixed(1) + "," + pts[j + 1].toFixed(1) + " ";
+                            spring.setAttribute("points", str);
                         }
-                    }
-
-                    @keyframes w-expand {
-                        from {
-                            transform: scale(0.02);
-                            opacity: .95;
+                        draw(0);
+                        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                        var t0 = null;
+                        function frame(ts) {
+                            if (t0 === null) t0 = ts;
+                            draw((ts - t0) / 1000);
+                            requestAnimationFrame(frame);
                         }
-
-                        to {
-                            transform: scale(1);
-                            opacity: 0.05;
-                        }
-                    }
-                </style>
-                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.062;animation-delay:-0s" />
-                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.188;animation-delay:-1s" />
-                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.312;animation-delay:-2s" />
-                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.438;animation-delay:-3s" />
-                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.562;animation-delay:-4s" />
-                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.688;animation-delay:-5s" />
-                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.812;animation-delay:-6s" />
-                <circle class="w-ring w-blue" cx="135" cy="120" r="200" style="--s:0.938;animation-delay:-7s" />
-                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.062;animation-delay:-0s" />
-                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.188;animation-delay:-1s" />
-                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.312;animation-delay:-2s" />
-                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.438;animation-delay:-3s" />
-                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.562;animation-delay:-4s" />
-                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.688;animation-delay:-5s" />
-                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.812;animation-delay:-6s" />
-                <circle class="w-ring w-red" cx="265" cy="120" r="200" style="--s:0.938;animation-delay:-7s" />
-                <circle cx="135" cy="120" r="5" fill="#79a5d2" />
-                <circle cx="265" cy="120" r="5" fill="#c0392b" />
+                        requestAnimationFrame(frame);
+                    })();
+                </script>
             </svg>
         </section>
 
+        <!-- PROBLEMA SAPTAMANII -->
         <section class="featured">
             <h2>Problema săptămânii</h2>
             <a class="featured-card" href="problemsoftheweek/index.html">
