@@ -1,39 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliotecă – CPhO</title>
+    <link rel="icon" type="image/svg+xml" href="/logo-pendulum-icon.svg">
     <link rel="stylesheet" href="styles.css">
-    <title>CPhO</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Lusitana:wght@400;700&family=Poppins:wght@400;600&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-
 </head>
 
 <body>
-
     <header>
         <h1>Center of Physics <span>Online</span></h1>
         <nav>
-            <a href="/index.html">Acasa</a>
-            <a href="resources/index.html">Problema saptamanii</a>
-            <a href="resources/index.html">Concursuri, Olimpiade si Examene</a>
-            <a href="/books.html">Carti</a>
-            <a href="resources/index.html">Handout-uri</a>
-            <a href="resources/index.html">Blog</a>
-            <a href="contact/index.html">Contact</a>
+            <a href="/index.html">Acasă</a>
+            <a href="/problemsoftheweek/index.html">Problemele săptămânii</a>
+            <a href="/resources/index.html">Concursuri, Olimpiade și Examene</a>
+            <a href="/books.html" aria-current="page">Cărți</a>
+            <a href="/handouts.html">Handout-uri</a>
+            <a href="/resources/index.html">Blog</a>
+            <a href="/contact/index.html">Contact</a>
         </nav>
     </header>
-    <main>
-        <a href="/junior-ioaa-problem-book-2.pdf" download="Junior IOAA problem book">Download Book</a>
 
+    <main class="book-gallery-page">
+        <section class="book-gallery" aria-label="Raft cu cărți">
+            <a class="book-item"
+                href="https://www.cambridge.org/us/universitypress/subjects/physics/astrophysics/introduction-modern-astrophysics-2nd-edition?format=HB&isbn=9781108422161"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="An Introduction to Modern Astrophysics — Carroll și Ostlie">
+                <img src="https://assets.cambridge.org/97811084/22161/large_cover/9781108422161i.jpg"
+                    alt="Coperta An Introduction to Modern Astrophysics, ediția a doua, de Bradley Carroll și Dale Ostlie"
+                    loading="lazy" decoding="async">
+            </a>
 
+            <a class="book-item" href="https://link.springer.com/book/10.1007/978-3-662-53045-0" target="_blank"
+                rel="noopener noreferrer" aria-label="Fundamental Astronomy — ediția a șasea">
+                <img src="https://media.springernature.com/full/springer-static/cover-hires/book/978-3-662-53045-0"
+                    alt="Coperta Fundamental Astronomy, ediția a șasea, publicată de Springer" loading="lazy"
+                    decoding="async">
+            </a>
+
+            <a class="book-item" href="https://davidmorin.physics.fas.harvard.edu/books/classical-mechanics"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="Introduction to Classical Mechanics — David Morin">
+                <img src="https://davidmorin.physics.fas.harvard.edu/sites/g/files/omnuum12331/files/styles/hwp_1_1__720x720_scale/public/2025-10/Morincover.jpg?itok=RCn4VV1F"
+                    alt="Coperta Introduction to Classical Mechanics de David Morin" loading="lazy" decoding="async">
+            </a>
+
+            <a class="book-item" href="https://davidmorin.physics.fas.harvard.edu/books/probability" target="_blank"
+                rel="noopener noreferrer" aria-label="Probability: For the Enthusiastic Beginner — David Morin">
+                <img src="https://davidmorin.physics.fas.harvard.edu/sites/g/files/omnuum12331/files/styles/hwp_1_1__720x720_scale/public/2025-10/cover-front.jpg?itok=Hai6YfiJ"
+                    alt="Coperta Probability: For the Enthusiastic Beginner de David Morin" loading="lazy"
+                    decoding="async">
+            </a>
+
+            <a class="book-item" href="https://www.clb.ro/astronomy-astrophysics-volumul-i-0000268162--p406737.html"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="Astronomy and Astrophysics: My New Problems, volumul I — Mihail Sandu">
+                <img src="https://cdn.clb.ro/img/pozeprod/228/1002/34/406737.jpg"
+                    alt="Coperta Astronomy and Astrophysics: My New Problems, volumul I, de Mihail Sandu" loading="lazy"
+                    decoding="async">
+            </a>
+
+            <a class="book-item" href="https://ioaastrophysics.org/resources/ioaa-publications" target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Problems and Solutions: International Olympiads on Astronomy and Astrophysics">
+                <img src="https://cdn.ioaastrophysics.org/thumbnail/NEWS/2026/1002/image-thumb__1002__contentfullimage/816rb8K6t6L._SL1500_.2685e7d6.jpg"
+                    alt="Coperta Problems and Solutions: International Olympiads on Astronomy and Astrophysics, ediția a doua"
+                    loading="lazy" decoding="async">
+            </a>
+        </section>
     </main>
 
+    <footer>
+        <p>© Center of Physics Online · <a href="mailto:CPhO2026@gmail.com">Contact</a></p>
+    </footer>
 </body>
 
 </html>
