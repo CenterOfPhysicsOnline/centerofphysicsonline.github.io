@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPhO – Problemele săptămânii</title>
+    <link rel="icon" type="image/svg+xml" href="../logo-pendulum-icon.svg">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Poppins:wght@400;600&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+    <style>
+        .plain-section .tabs {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .plain-section .tabs a[aria-current] {
+            color: var(--text);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .plain-section .statement {
+            color: var(--text);
+            margin: 12px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Center of Physics <span>Online</span></h1>
+        <nav>
+            <a href="../index.html">Acasă</a>
+            <a href="index.html">Problemele săptămânii</a>
+            <a href="../resources/index.html">Concursuri, Olimpiade și Examene</a>
+            <a href="../books.html">Cărți</a>
+            <a href="../handouts.html">Handout-uri</a>
+            <a href="../resources/index.html">Blog</a>
+            <a href="../contact/index.html">Contact</a>
+            <a href="../Concursul%20Horia%20Hulubei/index.html">Concursul de fizică</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="plain-section">
+            <h2>Problemele săptămânii</h2>
+            <nav class="tabs" aria-label="Secțiuni">
+                <a href="#sapt">Problema săptămânii</a>
+                <a href="#arh">Arhiva</a>
+            </nav>
+
+            <article class="panel" id="sapt">
+                <h3>Problema 1</h3>
+                <p class="level">22 decembrie 2026. Propunător: Hristev</p>
+                <p class="statement">Într-un cilindru vertical vidat se introduce sub piston (care poate luneca etanș,
+                    fără frecări) hidrogen și heliu, care ocupă jumătate din volumul cilindrului. Datorită unui orificiu
+                    în piston, închis cu o membrană permeabilă pentru $\mathrm{He}$, volumul final al amestecului devine
+                    $V/3$. Aflați raportul maselor $m_2/m_1$ ($m_2$ este masa $\mathrm{He}$, $m_1$ masa
+                    $\mathrm{H_2}$).</p>
+                <p>Soluția apare la finalul săptămânii.</p>
+            </article>
+
+            <section class="panel" id="arh" hidden>
+                <ul>
+                    <li>
+                        <a href="#sapt">Problema 1</a>
+                        <p>22 decembrie 2026. Propunător: Hristev</p>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© Center of Physics Online · <a href="mailto:CPhO2026@gmail.com">Contact</a></p>
+    </footer>
+
+    <script>
+        function showPanel() {
+            const id = location.hash === '#arh' ? 'arh' : 'sapt';
+            document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== id);
+            document.querySelectorAll('.tabs a').forEach(a => {
+                if (a.hash === '#' + id) a.setAttribute('aria-current', 'page');
+                else a.removeAttribute('aria-current');
+            });
+        }
+        window.addEventListener('hashchange', showPanel);
+        showPanel();
+
+        window.addEventListener('load', () => {
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }] });
+            }
+        });
+    </script>
+</body>
+
+</html>
