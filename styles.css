@@ -77,7 +77,7 @@ p {
 
 .contest-section h2 {
     font-size: 1.8rem;
-    color: #364a8b;
+    color: #7e3535;
     margin-bottom: 25px;
     padding-bottom: 20px;
     border-bottom: 1px solid #29394e;
@@ -94,7 +94,7 @@ p {
 .contest-card {
     display: block;
     padding: 25px;
-    background-color: #4a3e3e64;
+    background-color: #1d1919;
     border: 1px solid #452e2e;
     border-radius: 10px;
     text-decoration: none;
@@ -119,13 +119,13 @@ p {
 }
 
 .contest-card:hover {
-    background-color: var(--surface-hover);
-    border-color: #811810;
+    background-color: #2e2828;
+    border-color: #420c08;
     transform: translateY(-0.5px);
 }
 
 .contest-card:hover h3 {
-    color: #88929b;
+    color: #a2aab2;
 }
 
 
@@ -294,7 +294,7 @@ p {
 header h1 {
     font-family: "Roboto", sans-serif;
     font-size: clamp(1.6rem, 4vw, 2.4rem);
-    color: #0f1b2d;
+    color: #000000;
     padding: 0 20px;
 }
 
@@ -359,7 +359,7 @@ header nav a:hover {
 }
 
 .hero h2 {
-    font-family: "Lusitana", serif;
+    font-family: "Ubuntu", serif;
     font-size: clamp(2.2rem, 5vw, 3.6rem);
     line-height: 1.15;
     color: var(--text);
@@ -544,7 +544,7 @@ summary:focus-visible {
 }
 
 .plain-section h2 {
-    font-family: "Lusitana", serif;
+    font-family: "Inconsolata", serif;
     font-size: 1.8rem;
     color: var(--text);
     border-bottom: 1px solid #29394e;
@@ -553,7 +553,7 @@ summary:focus-visible {
 }
 
 .plain-section h3 {
-    font-family: "Lusitana", serif;
+    font-family: "Inconsolata", serif;
     font-size: 1.3rem;
 }
 
@@ -968,7 +968,6 @@ summary:focus-visible {
     }
 }
 
-/* ===== BOOKSHELF LIBRARY ===== */
 .books-library {
     padding-top: 54px;
 }
@@ -1129,7 +1128,6 @@ summary:focus-visible {
     font-weight: 600;
 }
 
-/* The solid shelf lip gives the books a shared physical baseline. */
 .bookshelf::after {
     content: "";
     position: absolute;
@@ -1175,7 +1173,6 @@ summary:focus-visible {
 }
 
 
-/* Minimal bookshelf-only layout */
 .books-page-shelf {
     min-height: calc(100vh - 150px);
     max-width: 1320px;
