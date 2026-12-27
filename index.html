@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="/logo-pendulum-icon.svg">
+    <link rel="icon" type="image/svg+xml" href="logo-pendulum-icon.svg">
     <link rel="stylesheet" href="styles.css">
     <title>CPhO – Center of Physics Online</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +15,9 @@
     <style>
         body {
             background: #000 url("triangles-bg.svg") repeat !important;
-        }      
+        }
     </style>
+    <link rel="stylesheet" href="language.css">
 </head>
 
 <body>
@@ -24,14 +25,14 @@
     <header>
         <h1>Center of Physics <span>Online</span></h1>
         <nav>
-            <a href="/index.html">Acasa</a>
-            <a href="problemsoftheweek/index.html">Problemele saptamanii</a>
-            <a href="resources/index.html">Concursuri, Olimpiade si Examene</a>
-            <a href="/books.html">Carti</a>
+            <a href="index.html" aria-current="page">Acasă</a>
+            <a href="problemsoftheweek/index.html">Problemele săptămânii</a>
+            <a href="resources/index.html">Concursuri, Olimpiade și Examene</a>
+            <a href="books.html">Cărți</a>
             <a href="handouts.html">Handout-uri</a>
-            <a href="resources/index.html">Blog</a>
+            <a href="blog.html">Blog</a>
             <a href="contact/index.html">Contact</a>
-            <a href="Concursul Horia Hulubei/index.html">Concursul de fizica </a>
+            <a href="Concursul%20Horia%20Hulubei/index.html">Concursul de fizica</a>
         </nav>
     </header>
 
@@ -126,13 +127,34 @@
             </svg>
         </section>
 
-
+        <section class="contest-section" aria-labelledby="guide-title">
+            <h2 id="guide-title">Cuprins</h2>
+            <div class="contest-grid">
+                <a href="resources/index.html" class="contest-card">
+                    <h3>Concursuri, Olimpiade și Examene</h3>
+                    <p>OJF, ONF, Evrika, Procopiu, eFizica</p>
+                </a>
+                <a href="problemsoftheweek/index.html" class="contest-card">
+                    <h3>Problemele săptămânii</h3>
+                    <p>Problema curentă și arhiva</p>
+                </a>
+                <a href="handouts.html" class="contest-card">
+                    <h3>Handout-uri</h3>
+                    <p>Termodinamică, mecanică, electrostatică și unde</p>
+                </a>
+                <a href="books.html" class="contest-card">
+                    <h3>Cărți</h3>
+                    <p>Mecanică, probabilități și astrofizică</p>
+                </a>
+            </div>
+        </section>
     </main>
 
     <footer>
         <p>© Center of Physics Online - <a href="mailto:CPhO2026@gmail.com">Contact</a></p>
     </footer>
 
+    <script src="language.js"></script>
 </body>
 
 </html>
