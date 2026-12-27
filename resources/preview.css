@@ -1,0 +1,44 @@
+body { background: #000 url("../triangles-bg.svg") repeat; }
+html:has(.pdf-preview[open]) { overflow: hidden; }
+.pdf-preview {
+    margin: auto;
+    width: min(1120px, 94vw);
+    height: 90vh;
+    height: 90dvh;
+    padding: 0;
+    border: 1px solid #536984;
+    border-radius: 12px;
+    background: #101b2c;
+    color: #eef5ff;
+    box-shadow: 0 16px 70px #0009;
+    font: 500 15px/1.45 Roboto, sans-serif;
+}
+.pdf-preview::backdrop { background: rgb(3 9 18 / 76%); }
+.pdf-preview[open] { display: flex; flex-direction: column; }
+.pdf-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #192b44;
+}
+.pdf-bar strong { flex: 1; overflow-wrap: anywhere; }
+.pdf-bar a, .pdf-bar button {
+    background: #294464;
+    color: #f0f6ff;
+    font: inherit;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+.pdf-bar a[download] { background: #aed5ff; color: #10233d; }
+.pdf-bar button { font-size: 24px; line-height: 22px; }
+.pdf-bar :is(a,button):hover { filter: brightness(1.16); }
+.pdf-preview iframe { width: 100%; flex: 1; min-height: 0; border: 0; background: white; }
+.pdf-preview p { margin: auto; padding: 24px; text-align: center; }
+@media (max-width: 700px) {
+    .pdf-bar { flex-wrap: wrap; padding: 10px; gap: 6px; font-size: 13px; }
+    .pdf-bar strong { flex-basis: 100%; }
+    .pdf-bar button { margin-left: auto; }
+}
