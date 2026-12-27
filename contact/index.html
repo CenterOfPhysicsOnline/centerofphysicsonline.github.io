@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles.css">
+    <title>Contact · CPhO</title>
+    <link rel="icon" href="../logo-pendulum-icon.svg">
+    <link rel="stylesheet" href="contact.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lusitana:wght@400;700&family=Poppins:wght@400;600&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../language.css">
+</head>
+
+<body>
+    <header>
+        <h1>Center of Physics <span>Online</span></h1>
+        <nav>
+            <a href="../index.html">Acasă</a>
+            <a href="../problemsoftheweek/index.html">Problemele săptămânii</a>
+            <a href="../resources/index.html">Concursuri, Olimpiade și Examene</a>
+            <a href="../books.html">Cărți</a>
+            <a href="../handouts.html">Handout-uri</a>
+            <a href="../blog.html">Blog</a>
+            <a href="index.html" aria-current="page">Contact</a>
+            <a href="../Concursul%20Horia%20Hulubei/index.html">Concursul de fizica</a>
+        </nav>
+    </header>
+    <main class="contact-page">
+        <section class="contact-message">
+            <h2>Contact</h2>
+            <p>Ai găsit o greșeală într-o soluție sau ai o problemă de fizică de propus? Scrie-ne!</p>
+            <div class="contact-address">
+                <a href="mailto:CPhO2026@gmail.com">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+                    CPhO2026@gmail.com
+                </a>
+                <button type="button" aria-label="Copiază adresa de e-mail" title="Copiază adresa de e-mail" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+                </button>
+            </div>
+            <div role="status"></div>
+        </section>
+        <section class="contact-team">
+            <h3>Cine suntem</h3>
+            <p>Suntem doi elevi din Brașov. Am creat Center of Physics Online ca să adunăm într-un singur loc probleme, soluții și materiale de fizică.</p>
+            <ul>
+                <li><span aria-hidden="true">AD</span>Asanache David</li>
+                <li><span aria-hidden="true">GT</span>Grajdeanu Tudor</li>
+            </ul>
+        </section>
+    </main>
+    <script>
+        const copy = document.querySelector('.contact-address button');
+        const address = document.querySelector('.contact-address a');
+        const feedback = document.querySelector('[role="status"]');
+        if (navigator.clipboard?.writeText) {
+            copy.hidden = false;
+            copy.onclick = async () => {
+                const en = document.documentElement.lang === 'en';
+                try {
+                    await navigator.clipboard.writeText(address.textContent.trim());
+                    feedback.textContent = en ? 'Email address copied.' : 'Adresa a fost copiată.';
+                } catch {
+                    const range = document.createRange();
+                    range.selectNodeContents(address);
+                    const selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                    feedback.textContent = en ? 'Copy the selected address.' : 'Copiază adresa selectată.';
+                }
+            };
+            document.addEventListener('cpho-language', () => feedback.textContent = '');
+        }
+    </script>
+    <script src="../language.js"></script>
+</body>
+
+</html>
