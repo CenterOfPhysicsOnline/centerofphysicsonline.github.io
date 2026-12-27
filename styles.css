@@ -1842,3 +1842,10 @@ summary:focus-visible {
         transition: none !important;
     }
 }
+.contest-card.unavailable, .contest-card.unavailable:hover {
+    background: #131b26;
+    border-color: #303e50;
+    transform: none;
+    color: #aab6c5;
+}
+.contest-card.unavailable small { font: 500 13px Roboto, sans-serif; }
