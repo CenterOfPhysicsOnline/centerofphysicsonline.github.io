@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <title>CPhO</title>
+    <link rel="stylesheet" href="handouts.css">
+    <title>Handout-uri · CPhO</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&family=Lusitana:wght@400;700&family=Poppins:wght@400;600&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
 
+    <link rel="stylesheet" href="language.css">
+    <link rel="stylesheet" href="resources/preview.css">
 </head>
 
 <body>
@@ -19,21 +22,36 @@
     <header>
         <h1>Center of Physics <span>Online</span></h1>
         <nav>
-            <a href="/index.html">Acasa</a>
-            <a href="resources/index.html">Problema saptamanii</a>
-            <a href="resources/index.html">Concursuri, Olimpiade si Examene</a>
-            <a href="/books.html">Carti</a>
-            <a href="resources/index.html">Handout-uri</a>
-            <a href="resources/index.html">Blog</a>
+            <a href="index.html">Acasă</a>
+            <a href="problemsoftheweek/index.html">Problemele săptămânii</a>
+            <a href="resources/index.html">Concursuri, Olimpiade și Examene</a>
+            <a href="books.html">Cărți</a>
+            <a href="handouts.html" aria-current="page">Handout-uri</a>
+            <a href="blog.html">Blog</a>
             <a href="contact/index.html">Contact</a>
+            <a href="Concursul%20Horia%20Hulubei/index.html">Concursul de fizica</a>
         </nav>
     </header>
-    <main>
-        <a href="/junior-ioaa-problem-book-2.pdf" download="Junior IOAA problem book">Download Book</a>
-
-
+    <main class="library">
+        <div class="tools">
+            <h2>Handout-uri</h2>
+            <label class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input type="search" id="query" placeholder="Caută după titlu sau autor">
+            </label>
+        </div>
+        <aside aria-label="Categorii"></aside>
+        <section id="results" aria-live="polite"></section>
+        <noscript>Activează JavaScript pentru a filtra materialele. / Enable JavaScript to filter handouts.
+            <a href="Handouts/gazul_ideal%20(7).pdf">Gazul ideal</a>
+            <a href="Handouts/principiul_I.pdf">Principiul I al termodinamicii</a>
+            <a href="Handouts/unghiul_de_frecare_revista_fizica.pdf">Unghiul de frecare</a>
+            <a href="Handouts/E1.pdf">Electrostatics</a>
+            <a href="Handouts/W1.pdf">The Wave Equation</a>
+        </noscript>
     </main>
-
+    <script src="handouts.js"></script>
+    <script src="language.js"></script>
+    <script src="resources/preview.js"></script>
 </body>
-
 </html>
