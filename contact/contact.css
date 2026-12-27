@@ -1,0 +1,48 @@
+body { background: #000 url("../triangles-bg.svg") repeat; }
+.contact-page {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    max-width: 1080px;
+    width: calc(100% - 32px);
+    margin: clamp(32px, 9vh, 110px) auto;
+    padding: 0;
+    background: #161e29;
+    border: 1px solid #394658;
+    font: 400 16px/1.6 Roboto, sans-serif;
+    box-shadow: 0 14px 42px #0007;
+}
+.contact-page section { padding: clamp(24px, 4vw, 56px); min-width: 0; }
+.contact-message { align-self: center; }
+.contact-page h2 { font: 600 clamp(34px, 4vw, 52px)/1.2 Poppins, sans-serif; }
+.contact-page p { margin: 16px 0 24px; padding: 0; font: inherit; color: #c5d2e3; max-width: 42ch; }
+.contact-address { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.contact-address a, .contact-address button {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 7px;
+    min-height: 48px;
+    background: #aed5ff;
+    color: #10233d;
+    font: 700 16px/1.4 Roboto, sans-serif;
+    overflow-wrap: anywhere;
+}
+.contact-address button { cursor: pointer; border: 1px solid #415166; background: #202e40; color: #cce5ff; }
+.contact-address button[hidden] { display: none; }
+.contact-address :is(button,a):hover { filter: brightness(1.14); }
+.contact-address svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.contact-page [role="status"] { min-height: 30px; padding-top: 6px; font-size: 14px; color: #7cdabb; }
+.contact-team { background: #111924; border-left: 1px solid #313c4b; }
+.contact-team h3 { font: 600 21px Poppins, sans-serif; }
+.contact-team ul { list-style: none; }
+.contact-team li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #313c4b; font-weight: 700; }
+.contact-team span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 14px; background: #294669; color: #d5ecff; }
+.contact-team li + li span { background: #453327; color: #ffbc80; }
+@media (max-width: 760px) {
+    .contact-page { grid-template-columns: 100%; margin: 24px auto; }
+    .contact-team { border-left: none; border-top: 1px solid #313c4b; }
+    .contact-page section { padding: 20px; }
+    .contact-address a { font-size: 14px; padding: 9px; gap: 6px; }
+}
